@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Krikbuzz Live
 
 A mobile-first live cricket match centre with an always-on demo feed, replayable WebSocket delivery stream, predictions, chat, leaderboard and match Q&A.
@@ -52,3 +53,6 @@ python -m unittest discover -s tests -v
 The included implementation is intentionally self-contained for a runnable demo. Admin signup requires both the configured email and a separate bootstrap token. Keep both secrets private and never deploy with an omitted `TOKEN_SECRET`.
 
 Reconnects send `since=<last-sequence>` and replay stored balls in sequence before the connection receives new live balls. This provides durable replay on a single app process. The in-memory WebSocket hub and one-request-thread-per-connection server are the first fan-scale limits; at 100,000 concurrent fans, move fanout to a managed WebSocket/pub-sub tier (for example Redis or a hosted realtime service) with horizontally scaled async gateways, shared rate limits, a production database, TLS, and a durable job queue for AI requests. Load-test fanout and replay on the intended deployment; this local demo does not claim 100,000-fan capacity.
+=======
+# ACCIOJOB
+>>>>>>> ee7ce82bf79886fc5cd1afa678250d10970ce924
