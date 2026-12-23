@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07120f">
+  <meta name="description" content="The live cricket match centre. Every ball, every moment.">
+  <title>Krikbuzz Live — Match Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Krikbuzz Live home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>krik<span class="brand-light">buzz</span><sup>LIVE</sup></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#match">Matches</a>
+        <a class="nav-link" href="#feed">Live scores</a>
+        <a class="nav-link" href="#fans">Community</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+        </button>
+        <button class="avatar-button" id="auth-button" aria-label="Sign in">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="match-hero" id="match" aria-labelledby="match-title">
+        <div class="hero-topline">
+          <div class="live-label"><span class="live-dot"></span> LIVE MATCH</div>
+          <div class="match-meta"><span>T20 INTERNATIONAL</span><span class="meta-separator">·</span><span>2ND MATCH</span></div>
+          <button class="share-button" id="share-button" aria-label="Share match">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2m-6.8 9 6.8 4.2"/></svg><span>Share</span>
+          </button>
+        </div>
+        <div class="teams-row">
+          <div class="team-block team-home">
+            <div class="team-emblem india-emblem" aria-hidden="true"><span>IND</span></div>
+            <div class="team-copy"><span class="team-name">India</span><span class="team-code">IND</span></div>
+            <div class="team-score-wrap"><strong id="team-a-score">—</strong><span id="team-a-overs">Yet to bat</span></div>
+          </div>
+          <div class="versus" aria-label="versus"><span>VS</span></div>
+          <div class="team-block team-away">
+            <div class="team-score-wrap"><strong class="opponent-score" id="team-b-score">—</strong><span class="opponent-note" id="team-b-overs">Yet to bat</span></div>
+            <div class="team-copy away-copy"><span class="team-name">Australia</span><span class="team-code">AUS</span></div>
+            <div class="team-emblem australia-emblem" aria-hidden="true"><span>AUS</span></div>
+          </div>
+        </div>
+        <div class="match-status-line"><span id="match-status-copy">Loading the latest score…</span><span class="status-divider">|</span><span>Wankhede Stadium, Mumbai</span></div>
+        <div class="hero-bottom">
+          <div class="run-rate-block"><span class="eyebrow">RUN RATE</span><strong id="run-rate">—</strong></div>
+          <div class="overs-track" aria-label="Innings progress"><div class="overs-track-fill" id="overs-fill"></div></div>
+          <div class="match-clock"><span class="live-dot"></span><span id="connection-label">Connecting</span></div>
+        </div>
+      </section>
+
+      <div class="page-grid">
+        <div class="main-column">
+          <section class="panel innings-panel" id="feed" aria-labelledby="innings-heading">
+            <div class="section-heading">
+              <div><span class="section-kicker">THE ACTION</span><h2 id="innings-heading">Ball by ball</h2></div>
+              <div class="feed-controls"><span class="live-pill"><i></i> LIVE</span><button class="text-button" id="jump-live">Jump to latest ↓</button></div>
+            </div>
+            <div class="feed-summary" id="feed-summary"><div class="skeleton-line"></div></div>
+            <div class="ball-feed" id="ball-feed" role="log" aria-live="polite" aria-label="Ball-by-ball match commentary">
+              <div class="loading-state"><span class="spinner"></span><span>Getting the match underway…</span></div>
+            </div>
+          </section>
+          <section class="panel prediction-panel" aria-labelledby="prediction-heading">
+            <div class="prediction-copy">
+              <span class="section-kicker">YOUR CALL</span><h2 id="prediction-heading">Predict the over</h2>
+              <p>How many runs will come off over <strong id="next-over-label">1</strong>? Pick your range before the first ball.</p>
+            </div>
+            <div class="prediction-controls">
+              <div class="bucket-options" role="group" aria-label="Choose expected runs">
+                <button class="bucket-button" data-bucket="0-5">0–5 <span>runs</span></button>
+                <button class="bucket-button" data-bucket="6-10">6–10 <span>runs</span></button>
+                <button class="bucket-button" data-bucket="11+">11+ <span>runs</span></button>
+              </div>
+              <button class="button button-lime predict-submit" id="predict-submit">Lock in pick <span>→</span></button>
+              <p class="form-note" id="prediction-note">10 points exact · 3 points one range away</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column" id="fans">
+          <section class="panel ask-panel">
+            <div class="ask-title-row"><div class="ask-icon" aria-hidden="true">✳</div><div><span class="section-kicker">YOUR MATCH COMPANION</span><h2>Ask the match</h2></div></div>
+            <p class="ask-description">The numbers, the moments, the story. Ask anything happening in this game.</p>
+            <div class="suggestion-chips">
+              <button class="suggestion-chip">Who’s the top scorer?</button>
+              <button class="suggestion-chip">What’s the current run rate?</button>
+              <button class="suggestion-chip">What happened last ball?</button>
+            </div>
+            <form class="ask-form" id="ask-form">
+              <label class="sr-only" for="ask-input">Ask about this match</label>
+              <input id="ask-input" maxlength="500" placeholder="Ask about this match…" autocomplete="off">
+              <button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-3-6-6-1Z"/><path d="m11 13 8-8"/></svg></button>
+            </form>
+            <div class="ask-answer" id="ask-answer" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="panel leaderboard-panel">
+            <div class="section-heading compact-heading"><div><span class="section-kicker">FAN ZONE</span><h2>Leaderboard</h2></div><span class="leaderboard-badge">THIS MATCH</span></div>
+            <div class="leaderboard-list" id="leaderboard-list"><div class="empty-inline">Make a prediction to get on the board.</div></div>
+            <button class="text-button leaderboard-link" id="leaderboard-refresh">Refresh rankings <span>↗</span></button>
+          </section>
+
+          <section class="panel chat-panel">
+            <div class="section-heading compact-heading">
+              <div><span class="section-kicker">THE STANDS</span><h2>Fan chat</h2></div>
+              <span class="online-count"><i></i><b id="online-count">LIVE</b></span>
+            </div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Fan chat">
+              <div class="empty-inline">The stands are warming up. Say hello 👋</div>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <label class="sr-only" for="chat-input">Write a fan chat message</label>
+              <input id="chat-input" maxlength="280" placeholder="Add to the conversation…" autocomplete="off">
+              <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-3-6-6-1Z"/><path d="m11 13 8-8"/></svg></button>
+            </form>
+            <div class="chat-footnote"><span>Keep it kind. Keep it cricket.</span><span>5 messages / 10 sec</span></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>krik<span class="brand-light">buzz</span><sup>LIVE</sup></span></a><span>Every ball. Every moment.</span><span>Made for the love of the game.</span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" id="auth-close" aria-label="Close dialog">×</button>
+      <a class="brand modal-brand" href="#"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>krik<span class="brand-light">buzz</span><sup>LIVE</sup></span></a>
+      <span class="section-kicker">JOIN THE STANDS</span><h2 id="auth-title">Be part of the match.</h2><p class="auth-intro">Sign in to make predictions, chat with fans and get closer to every moment.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-mode="login">Sign in</button><button class="auth-tab" data-mode="signup">Create account</button></div>
+      <form id="auth-form">
+        <label id="name-field" hidden>Your name<input name="name" autocomplete="name" maxlength="60"></label>
+        <label id="admin-bootstrap-field" hidden>Admin setup key (optional)<input name="adminBootstrapToken" type="password" autocomplete="off"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button class="button button-lime auth-submit" type="submit">Let’s go <span>→</span></button>
+        <p class="auth-error" id="auth-error" role="alert"></p>
+      </form>
+    </section>
+  </div>
+  <script src="app.js?v=2" defer></script>
+</body>
+</html>
